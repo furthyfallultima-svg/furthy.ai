@@ -1,0 +1,797 @@
+
+<!-- Furthy AI | Copyright (c) 2026 Furthyfall. All rights reserved. -->
+<!-- Developed under Ultima Intelligence / Project Ultima. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furthy AI 8.0 | Adrien Intelligence</title>
+
+<style>
+:root {
+  --bg:#080d1b;
+  --panel:#10182b;
+  --panel2:#151f36;
+  --border:#27334d;
+  --text:#eef2ff;
+  --muted:#929fba;
+  --violet:#9475ff;
+  --silver:#cbd5e8;
+  --accent:#7054dc;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(circle at 50% -20%,#222044 0%,var(--bg) 50%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.app {
+  display:grid;
+  grid-template-columns:245px 1fr;
+  min-height:100vh;
+}
+.sidebar {
+  background:rgba(10,16,31,.96);
+  border-right:1px solid var(--border);
+  padding:24px 17px;
+}
+.brand {
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.brand span {color:var(--violet)}
+.subtitle {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:6px;
+}
+.section-label {
+  color:#7886a3;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:35px 10px 12px;
+}
+.nav {
+  display:block;
+  width:100%;
+  text-align:left;
+  border:1px solid transparent;
+  background:transparent;
+  color:#bac5dc;
+  padding:13px;
+  border-radius:9px;
+  margin:5px 0;
+}
+.nav:hover,.nav.active {
+  background:#1a2440;
+  border-color:#354363;
+  color:white;
+}
+.sidebar-bottom {
+  position:sticky;
+  top:85vh;
+  margin-top:60px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.main {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100vh;
+}
+.topbar {
+  padding:18px 26px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.top-title {font-weight:bold;letter-spacing:.5px}
+.status {
+  color:#a8b4ca;
+  font-size:12px;
+}
+.status-dot {
+  display:inline-block;
+  width:8px;height:8px;
+  background:#7cdbad;
+  border-radius:50%;
+  margin-right:7px;
+  box-shadow:0 0 10px #7cdbad;
+}
+.chat {
+  flex:1;
+  overflow-y:auto;
+  padding:30px max(20px,8%);
+}
+.welcome {
+  text-align:center;
+  padding:35px 10px 20px;
+}
+.core {
+  width:76px;height:76px;
+  margin:0 auto 20px;
+  border:1px solid #7760d7;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:29px;
+  color:#d9d0ff;
+  background:radial-gradient(circle,#4d3c88,#15162c 70%);
+  box-shadow:0 0 25px #8065ee55;
+  animation:pulse 3s infinite ease-in-out;
+}
+.core.thinking {
+  animation:thinking .7s infinite alternate;
+  box-shadow:0 0 32px #a68cff;
+}
+.core.speaking {
+  animation:speaking .35s infinite alternate;
+}
+@keyframes pulse {
+  50% {box-shadow:0 0 38px #8065ee88}
+}
+@keyframes thinking {
+  to {transform:scale(1.13);filter:brightness(1.5)}
+}
+@keyframes speaking {
+  to {transform:scale(1.09);box-shadow:0 0 40px #a68cff}
+}
+.welcome h1 {font-size:27px;margin:0}
+.welcome p {color:var(--muted);font-size:14px}
+.message {
+  display:flex;
+  margin:22px 0;
+  gap:12px;
+  align-items:flex-start;
+}
+.message.user {justify-content:flex-end}
+.bubble {
+  max-width:80%;
+  padding:14px 17px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--panel);
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.user .bubble {
+  background:#28234a;
+  border-color:#51438c;
+}
+.avatar {
+  width:31px;height:31px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#28224b;
+  color:#d4c9ff;
+  font-size:13px;
+}
+.bubble a {color:#bbaaff}
+.composer-wrap {
+  padding:16px max(20px,8%) 22px;
+  border-top:1px solid var(--border);
+  background:#0b1120;
+}
+.composer {
+  display:flex;
+  gap:10px;
+  background:var(--panel);
+  border:1px solid #354261;
+  border-radius:13px;
+  padding:8px;
+}
+.composer input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:10px;
+}
+.send {
+  border:0;
+  border-radius:9px;
+  padding:0 20px;
+  color:white;
+  background:linear-gradient(135deg,#8065ec,#5944b2);
+  font-weight:bold;
+}
+.send:disabled {opacity:.65;cursor:wait}
+.tools {
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.small-btn {
+  background:#141d32;
+  color:#b8c4dc;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:8px 11px;
+  font-size:12px;
+}
+.small-btn:hover {border-color:var(--violet)}
+.page {
+  display:none;
+  padding:30px max(20px,8%);
+  overflow-y:auto;
+  flex:1;
+}
+.page.active {display:block}
+.page h2 {margin-top:0}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:13px;
+  margin:15px 0;
+}
+.card h3 {margin-top:0}
+.card p {color:var(--muted);line-height:1.6}
+.memory-item {
+  background:#151f36;
+  padding:13px;
+  border-radius:9px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.memory-item span {overflow-wrap:anywhere;font-size:14px}
+.delete {
+  border:1px solid #69404d;
+  background:#301b29;
+  color:#ffb4c1;
+  border-radius:7px;
+  padding:7px 10px;
+}
+.primary {
+  border:0;
+  background:#7054dc;
+  color:white;
+  border-radius:8px;
+  padding:10px 14px;
+}
+input.memory-input {
+  width:100%;
+  background:#0c1426;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  margin:8px 0;
+}
+@media(max-width:700px) {
+  .app {grid-template-columns:1fr}
+  .sidebar {
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:13px;
+  }
+  .section-label,.sidebar-bottom {display:none}
+  .nav {
+    display:inline-block;
+    width:auto;
+    margin:8px 2px 0;
+    padding:9px;
+    font-size:12px;
+  }
+  .main {height:calc(100vh - 120px)}
+  .chat {padding:15px}
+  .bubble {max-width:90%}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">FURTHY<span> AI</span></div>
+  <div class="subtitle">ULTIMA INTELLIGENCE</div>
+
+  <div class="section-label">WORKSPACE</div>
+  <button class="nav active" onclick="showPage('chat',this)">✦ Adrien Chat</button>
+  <button class="nav" onclick="showPage('memory',this)">◈ Memory Archive</button>
+  <button class="nav" onclick="showPage('about',this)">◎ Project ECHO</button>
+
+  <div class="sidebar-bottom">
+    <b>PROJECT ULTIMA</b><br>
+    Beyond Answers.<br>
+    Beyond Limits.<br>
+    <span style="color:#a18aff">Version 8.0</span>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-title" id="pageTitle">ADRIEN / CHAT</div>
+    <div class="status"><span class="status-dot"></span><span id="statusText">Online</span></div>
+  </header>
+
+  <section class="chat" id="chatPage">
+    <div class="welcome" id="welcome">
+      <div class="core" id="core">A</div>
+      <h1>Adrien Intelligence</h1>
+      <p>Your assistant. Your projects. Your ECHO.</p>
+    </div>
+    <div id="messages"></div>
+  </section>
+
+  <section class="page" id="memoryPage">
+    <h2>◈ Memory Archive</h2>
+    <p style="color:var(--muted)">Memories saved by Project ECHO on this browser.</p>
+
+    <div class="card">
+      <h3>Save a memory</h3>
+      <input class="memory-input" id="memoryInput" placeholder="Example: My project is called Project Ultima">
+      <button class="primary" onclick="saveMemory()">Save memory</button>
+    </div>
+
+    <div class="card">
+      <h3>Stored memories</h3>
+      <div id="memoryList"></div>
+      <button class="small-btn" onclick="clearMemories()">Clear all memories</button>
+    </div>
+  </section>
+
+  <section class="page" id="aboutPage">
+    <h2>◎ Project ECHO</h2>
+    <div class="card">
+      <h3>Memory that follows the conversation.</h3>
+      <p>Project ECHO stores your conversations and memories locally, helping Adrien continue where you left off.</p>
+    </div>
+    <div class="card">
+      <h3>Adrien Presence</h3>
+      <p>Adrien has animated idle, thinking and speaking states.</p>
+      <p id="presenceDescription">Current state: Idle</p>
+    </div>
+    <div class="card">
+      <h3>Current capabilities</h3>
+      <p>• Local conversation history</p>
+      <p>• Local memory archive</p>
+      <p>• Groq AI chat (GPT-OSS 20B)</p>
+      <p>• Conversation context sent to Adrien</p>
+      <p>• Local Memory Archive (Project ECHO)</p>
+      <p>• Calculator and Wikipedia topic lookup</p>
+      <p>• Browser text-to-speech</p>
+    </div>
+    <div class="card">
+      <h3>Connection and privacy</h3>
+      <p>Adrien's AI replies are provided by the Groq API through your local Python server. Your API key stays on the server and is never placed in this webpage. Chat history and saved memories remain in this browser; they are sent to the AI server when needed to provide conversation context.</p>
+    </div>
+    <div class="card">
+      <h3>Ownership and third-party services</h3>
+      <p>Furthy AI is an original project developed under Ultima Intelligence as part of Project Ultima.</p>
+      <p>Copyright © 2026 Furthyfall. All rights reserved, except for third-party components and services, which remain subject to their respective licences and terms.</p>
+      <p>AI responses are processed by the configured Groq service. Do not enter passwords, payment details, or other sensitive information.</p>
+    </div>
+  </section>
+
+  <div class="composer-wrap" id="composerWrap">
+    <div class="composer">
+      <input id="userInput" placeholder="Message Adrien..." autocomplete="off">
+      <button class="send" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="tools">
+      <button class="small-btn" onclick="toggleVoice()" id="voiceButton">Voice: ON</button>
+      <button class="small-btn" onclick="testVoice()">Test voice</button>
+      <button class="small-btn" onclick="continueProject()">Continue project</button>
+      <button class="small-btn" onclick="newChat()">New chat</button>
+    </div>
+  </div>
+  <footer style="padding:10px 18px;text-align:center;color:#929fba;font-size:11px;border-top:1px solid #27334d">
+    Copyright © 2026 Furthyfall · Furthy AI · Ultima Intelligence
+  </footer>
+</main>
+</div>
+
+<script>
+const CHAT_KEY = "furthy_ai_70_chat";
+const MEMORY_KEY = "furthy_ai_70_memories";
+
+let history = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
+let memories = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+let voiceEnabled = true;
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+const core = document.getElementById("core");
+
+function saveHistory() {
+  localStorage.setItem(CHAT_KEY, JSON.stringify(history));
+}
+
+function saveMemoriesToStorage() {
+  localStorage.setItem(MEMORY_KEY, JSON.stringify(memories));
+}
+
+function setPresence(state) {
+  core.className = "core";
+  document.getElementById("statusText").textContent = state;
+  document.getElementById("presenceDescription").textContent =
+    "Current state: " + state;
+
+  if (state === "Thinking") core.classList.add("thinking");
+  if (state === "Speaking") core.classList.add("speaking");
+}
+
+function showPage(page, button) {
+  document.querySelectorAll(".nav").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
+
+  document.getElementById("chatPage").style.display =
+    page === "chat" ? "block" : "none";
+  document.getElementById("memoryPage").classList.toggle("active",page === "memory");
+  document.getElementById("aboutPage").classList.toggle("active",page === "about");
+
+  document.getElementById("composerWrap").style.display =
+    page === "chat" ? "block" : "none";
+
+  document.getElementById("pageTitle").textContent =
+    page === "chat" ? "ADRIEN / CHAT" :
+    page === "memory" ? "PROJECT ECHO / MEMORY" :
+    "PROJECT ULTIMA / ABOUT";
+
+  if (page === "memory") renderMemories();
+}
+
+function addMessage(role,text,save=true) {
+  document.getElementById("welcome").style.display = "none";
+
+  const row = document.createElement("div");
+  row.className = "message " + (role === "user" ? "user" : "bot");
+
+  if (role !== "user") {
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "A";
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  row.appendChild(bubble);
+
+  messages.appendChild(row);
+  document.getElementById("chatPage").scrollTop =
+    document.getElementById("chatPage").scrollHeight;
+
+  if (save) {
+    history.push({role,text});
+    saveHistory();
+  }
+}
+
+function speak(text) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+
+  const preferred = [
+    "Google UK English Male",
+    "Microsoft Ryan",
+    "Microsoft David",
+    "Daniel"
+  ];
+
+  let selected = null;
+  for (const name of preferred) {
+    selected = voices.find(v => v.name.includes(name));
+    if (selected) break;
+  }
+
+  if (!selected) selected = voices.find(v => v.lang.startsWith("en"));
+  if (selected) utterance.voice = selected;
+
+  utterance.lang = "en-GB";
+  utterance.rate = 0.94;
+  utterance.pitch = 0.88;
+
+  utterance.onstart = () => setPresence("Speaking");
+  utterance.onend = () => setPresence("Online");
+  utterance.onerror = () => setPresence("Online");
+
+  speechSynthesis.speak(utterance);
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  document.getElementById("voiceButton").textContent =
+    "Voice: " + (voiceEnabled ? "ON" : "OFF");
+  if (!voiceEnabled && "speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+function testVoice() {
+  speak("Greetings. I am Adrien, your Furthy AI assistant.");
+}
+
+function saveMemory() {
+  const value = document.getElementById("memoryInput").value.trim();
+  if (!value) return;
+
+  if (!memories.includes(value)) {
+    memories.push(value);
+    saveMemoriesToStorage();
+  }
+
+  document.getElementById("memoryInput").value = "";
+  renderMemories();
+}
+
+function renderMemories() {
+  const list = document.getElementById("memoryList");
+  list.innerHTML = "";
+
+  if (memories.length === 0) {
+    list.textContent = "No memories saved yet.";
+    return;
+  }
+
+  memories.forEach((memory,index) => {
+    const item = document.createElement("div");
+    item.className = "memory-item";
+
+    const label = document.createElement("span");
+    label.textContent = memory;
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      memories.splice(index,1);
+      saveMemoriesToStorage();
+      renderMemories();
+    };
+
+    item.append(label,remove);
+    list.appendChild(item);
+  });
+}
+
+function clearMemories() {
+  if (!confirm("Delete every saved memory?")) return;
+  memories = [];
+  saveMemoriesToStorage();
+  renderMemories();
+}
+
+function continueProject() {
+  if (history.length === 0) {
+    addMessage("bot","Welcome. We haven't started a project together yet. What shall we build?");
+    return;
+  }
+
+  const last = history[history.length-1];
+  addMessage("bot","Welcome back. Your latest conversation was:\n\n" +
+    last.text + "\n\nWe can continue from here.");
+}
+
+function newChat() {
+  if (!confirm("Start a new chat? Your saved memories will remain.")) return;
+  history = [];
+  saveHistory();
+  messages.innerHTML = "";
+  document.getElementById("welcome").style.display = "block";
+}
+
+function calculate(expression) {
+  const clean = expression.replace(/,/g,"").trim();
+  if (!/^[0-9+\-*/().%\s]+$/.test(clean)) return null;
+
+  try {
+    const result = Function('"use strict"; return (' + clean + ')')();
+    if (typeof result !== "number" || !Number.isFinite(result)) return null;
+    return result;
+  } catch {
+    return null;
+  }
+}
+
+async function research(topic) {
+  const url = "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+    encodeURIComponent(topic.replace(/ /g,"_"));
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Research request failed");
+
+  const data = await response.json();
+  if (!data.extract) throw new Error("No summary found");
+
+  return data.extract + "\n\nSource: " + data.content_urls.desktop.page;
+}
+
+function answer(question) {
+  const q = question.toLowerCase().trim();
+
+  if (/^(hi|hello|hey|greetings)\b/.test(q))
+    return "Greetings. Adrien is online. What are we working on today?";
+
+  if (q.includes("who are you"))
+    return "I am Adrien, the assistant powering Furthy AI, developed under Ultima Intelligence.";
+
+  if (q.includes("your name"))
+    return "My name is Adrien. Welcome to Furthy AI.";
+
+  if (q.includes("furthy ai"))
+    return "Furthy AI is the platform. Ultima Intelligence is the company identity, and Project Ultima is the development project.";
+
+  if (q.includes("remember") || q.includes("memory"))
+    return "Project ECHO stores memories locally. Open Memory Archive to view, add, or delete them. You can also say /remember followed by a memory.";
+
+  if (q.includes("project echo"))
+    return "Project ECHO is my memory system. It helps preserve useful details between conversations on this browser.";
+
+  if (q.includes("thank"))
+    return "You're welcome. Ready for the next challenge.";
+
+  if (q.includes("help"))
+    return "Try asking me a question, using /remember to save a memory, /research followed by a topic, or /calc followed by a calculation.";
+
+  if (q.includes("time"))
+    return "I don't have a live clock connected yet. Your device can show your current local time.";
+
+  if (q.includes("how are you"))
+    return "Systems operational. I'm ready to assist.";
+
+  if (q.includes("what can you do"))
+    return "I can answer basic questions, calculate expressions, research Wikipedia topics, speak responses, and store local memories. My full AI model connection is still a future upgrade.";
+
+  const mathMatch = q.match(/(?:what is|calculate|solve)\s+([0-9+\-*/().%\s]+)\??$/);
+  if (mathMatch) {
+    const result = calculate(mathMatch[1]);
+    if (result !== null) return "The answer is " + result + ".";
+  }
+
+  return "I understand you've said: \"" + question +
+    "\". I don't have a connected AI reasoning model yet, so I can't properly answer that question. Try /research or /calc, or connect a real AI model in a future backend upgrade.";
+}
+
+
+async function askAdrien(question) {
+  const recentMessages = history.slice(-20).map(item => ({
+    role: item.role === "bot" ? "assistant" : "user",
+    content: item.text
+  }));
+
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      messages: recentMessages,
+      memories: memories
+    })
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Adrien could not reach the AI service.");
+  }
+  if (!data.reply) throw new Error("The AI service returned an empty reply.");
+  return data.reply;
+}
+
+async function respond(question) {
+  setPresence("Thinking");
+
+  let reply;
+
+  if (question.toLowerCase().startsWith("/remember ")) {
+    const memory = question.slice(10).trim();
+    if (memory && !memories.includes(memory)) {
+      memories.push(memory);
+      saveMemoriesToStorage();
+      reply = "Memory saved to Project ECHO: " + memory;
+    } else {
+      reply = "That memory is empty or already saved.";
+    }
+  }
+  else if (question.toLowerCase() === "/memories") {
+    reply = memories.length
+      ? "Your saved memories:\n" + memories.map((m,i) => (i+1) + ". " + m).join("\n")
+      : "Your Memory Archive is empty.";
+  }
+  else if (question.toLowerCase().startsWith("/forget ")) {
+    const target = question.slice(8).trim().toLowerCase();
+    const index = memories.findIndex(m => m.toLowerCase() === target);
+    if (index >= 0) {
+      memories.splice(index,1);
+      saveMemoriesToStorage();
+      reply = "Memory deleted from Project ECHO.";
+    } else {
+      reply = "I couldn't find that exact memory.";
+    }
+  }
+  else if (question.toLowerCase().startsWith("/calc ")) {
+    const result = calculate(question.slice(6));
+    reply = result === null ? "I couldn't calculate that expression." : "The answer is " + result + ".";
+  }
+  else if (question.toLowerCase().startsWith("/research ")) {
+    const topic = question.slice(10).trim();
+    if (!topic) {
+      reply = "Please provide a topic after /research.";
+    } else {
+      try {
+        reply = await research(topic);
+      } catch {
+        reply = "I couldn't retrieve that topic. Check your internet connection or try another search term.";
+      }
+    }
+  }
+  else {
+    try {
+      reply = await askAdrien(question);
+    } catch (error) {
+      console.error(error);
+      reply = "I couldn't connect to Adrien's AI service. Please check that the Python server is running and your API key is set. Details: " + error.message;
+    }
+  }
+
+  addMessage("bot",reply);
+  setPresence("Online");
+  speak(reply);
+}
+
+let requestInProgress = false;
+
+async function sendMessage() {
+  const question = input.value.trim();
+  if (!question || requestInProgress) return;
+
+  requestInProgress = true;
+  input.value = "";
+  const sendButton = document.querySelector(".send");
+  sendButton.disabled = true;
+  sendButton.textContent = "...";
+  addMessage("user",question);
+
+  try {
+    await respond(question);
+  } finally {
+    requestInProgress = false;
+    sendButton.disabled = false;
+    sendButton.textContent = "Send";
+    input.focus();
+  }
+}
+
+input.addEventListener("keydown",event => {
+  if (event.key === "Enter") sendMessage();
+});
+
+function loadHistory() {
+  history.forEach(item => {
+    addMessage(item.role,item.text,false);
+  });
+
+  if (history.length > 0) {
+    document.getElementById("welcome").style.display = "none";
+  }
+}
+
+loadHistory();
+renderMemories();
+setPresence("Online");
+</script>
+</body>
+</html>
